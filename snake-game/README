@@ -1,0 +1,10 @@
+This is a simple Snake game written in C. It uses an ssd1306 display for rendering and four push buttons for input.
+BUGS: Eating a piece of fruit is extremely difficult because you have to hit the exact right pixel. This is because the visual representation of the '*'
+character on the SSD1306 is 6 pixels wide by 8 pixels high, while the fruit's position is defined by `fruitX` and `fruitY` coordinates, which correspond 
+to only a single pixel. I tried to fix this by accounting for the "area" covered by `fruitX` and `fruitY`, but it didn't work.
+Also, due to these wonky hitboxes, the fruit can sometimes partially extend beyond the screen boundaries (as it turns out, the snake can do this too).
+And finally: the fruit's position is not truly random each time the program starts. This is because `srand(time_us_32())` in the Pi Pico SDK
+doesn't work as expected—it effectively "generates" a random coordinate only at compile time.
+Yes, I’m aware of `pico/rand.h`, but I couldn't get it to link in `CMakeLists.txt` due to some quirks with Wokwi, and I’m too lazy to set up a full compilation environment in vscode.
+
+Created by mishapunk2010
